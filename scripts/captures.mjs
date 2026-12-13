@@ -115,6 +115,79 @@ const SALLES_JEU = [
   { cle: "maison", route: "/home?fenetre=maison", attente: ".rpg-fenetre-corps", pause: 1500 },
   { cle: "hauts-faits", route: "/home?fenetre=hauts-faits", attente: ".rpg-fenetre-corps", pause: 2500 },
   { cle: "guilde", route: "/home?fenetre=guilde", attente: ".rpg-fenetre-corps" },
+  /* Décembre 2026 : ce que la vitrine raconte depuis sa refonte. Le compagnon
+     et ses traits sont deux vues d'un onglet du personnage ; les talents, un
+     autre onglet. Le Voyage s'ouvre sur l'étape où l'on se tient. */
+  { cle: "compagnon", route: "/home?fenetre=inventaire&onglet=compagnon", attente: ".rpg-cpg-onglets", pause: 1200 },
+  {
+    cle: "compagnon-traits",
+    route: "/home?fenetre=inventaire&onglet=compagnon",
+    attente: ".rpg-cpg-onglets",
+    geste: '.rpg-cpg-onglets button:has-text("Traits")',
+    pause: 1200,
+  },
+  { cle: "talents", route: "/home?fenetre=inventaire&onglet=talents", attente: ".rpg-fenetre-corps", pause: 1200 },
+  /* Chaque arbre ouvert sur la voie où le héros a mis le plus de points :
+     l'arbre plein montre ce qu'est un talent, la grille des cartes non. Les
+     arbres se suivent dans l'ordre du jeu, Récolte, Combat, Artisanat. Au
+     bureau seulement : le téléphone les range autrement, et la vitrine y
+     montre la prise du bureau. */
+  ...["recolte", "combat", "artisanat"].map((arbre, i) => ({
+    cle: `talents-${arbre}`,
+    route: "/home?fenetre=inventaire&onglet=talents",
+    attente: ".rpg-tvx-arbre",
+    bureauSeul: true,
+    pause: 1200,
+    geste: [
+      { js: `document.querySelectorAll(".rpg-tvx-arbre")[${i}].click()` },
+      { js: `(() => {
+        const cartes = [...document.querySelectorAll(".rpg-tvx-carte:not(.is-fermee)")];
+        const points = (c) => Number(c.querySelector(".rpg-tvx-carte-compte")?.textContent.match(/\\d+/)?.[0] ?? 0);
+        cartes.sort((a, b) => points(b) - points(a))[0]?.click();
+      })()` },
+    ],
+  })),
+  /* L'équipement du héros, et non sa fiche d'inspection. */
+  { cle: "equipement", route: "/home?fenetre=inventaire", attente: ".rpg-fenetre-corps", pause: 1200 },
+  { cle: "voyage", route: "/home?fenetre=route", attente: ".rpg-fenetre-corps", pause: 1500 },
+  /* Les trois autres vues du Voyage. L'onglet ne vit pas dans l'adresse :
+     on le clique. Au téléphone, il est dans un menu déroulant, d'où le
+     bureau seul. */
+  ...["itineraire", "caravane", "reputation"].map((vue, i) => ({
+    cle: `voyage-${vue}`,
+    route: "/home?fenetre=route",
+    attente: ".rpg-rte-onglets",
+    bureauSeul: true,
+    pause: 1500,
+    geste: { js: `document.querySelectorAll(".rpg-rte-onglets button")[${i + 1}].click()` },
+  })),
+  /* L'onglet Conquête de la Guilde : la course, les régions, mes cibles. */
+  { cle: "guilde-conquete", route: "/home?fenetre=guilde#conquete", attente: ".rpg-fenetre-corps", pause: 2500 },
+  { cle: "creuset", route: "/home?fenetre=creuset", attente: ".rpg-fenetre-corps", pause: 1500 },
+  /* Les systèmes que la vitrine raconte depuis le 13 décembre 2026 : les
+     maîtrises d'armes (un onglet du personnage), les expéditions de la
+     guilde (son onglet, par l'ancre), la fenêtre des Commandes, et la
+     Crypte de la Veillée, qui n'est pas une fenêtre mais une page entière. */
+  { cle: "maitrises", route: "/home?fenetre=inventaire&onglet=maitrises", attente: ".rpg-mdx-liste, .rpg-mdx-fiche", pause: 1200 },
+  { cle: "expeditions", route: "/home?fenetre=guilde#expeditions", attente: ".rpg-guild-exped", pause: 2000 },
+  { cle: "commandes", route: "/home?fenetre=commandes", attente: '[data-fenetre-carte="commandes"]', pause: 1500 },
+  /* La Crypte s'ouvre sur son seuil (« Cliquez pour descendre ») : on le passe. */
+  {
+    cle: "crypte",
+    route: "/crypte",
+    attente: ".rpg-crypte",
+    pause: 2500,
+    geste: [
+      { js: `(() => {
+        const seuil = [...document.querySelectorAll("button, [role=button], div, p")].find((e) => /cliquez pour descendre/i.test(e.textContent) && e.children.length < 3);
+        (seuil?.closest("button, [role=button]") ?? seuil)?.click();
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      })()` },
+      { js: `[...document.querySelectorAll("button")].find((b) => /^passer/i.test(b.textContent.trim()))?.click()` },
+    ],
+  },
+  { cle: "faille", route: "/home?fenetre=faille", attente: ".rpg-fenetre-corps", pause: 1500 },
+  { cle: "ossuaire", route: "/home?fenetre=ossuaire", attente: ".rpg-fenetre-corps", pause: 1500 },
 ];
 
 /** Les trois modes du Marché puis les vues de la salle des Commandes. */
@@ -177,7 +250,7 @@ const ZONE_OUVERTE = ".rpg-cqd-zone:not(.is-fermee):not(.is-capitale)";
  * qui n'existent pas pour un joueur. Au bureau, la croix de la fenêtre part
  * aussi : la prise est cadrée sur la fenêtre, et la croix n'y dirait rien.
  */
-const HABILLAGE = "nextjs-portal, .rpg-toast-stack, .rpg-heraut, .rpg-banc-etats, .rpg-rappel-validation, .rpg-banc-glisse, [data-banc], .rpg-bench, .rpg-bench-bascule, .rpg-bench-flottant, .rpg-fl-banc, .rpg-seuil-outils, .rpg-grande-pro { display: none !important; }";
+const HABILLAGE = "nextjs-portal, .rpg-toast-stack, .rpg-heraut, .rpg-banc-etats, .rpg-rappel-validation, .rpg-banc-glisse, [data-banc], .rpg-bench, .rpg-bench-bascule, .rpg-bench-flottant, .rpg-fl-banc, .rpg-seuil-outils, .rpg-tvx-banc-pastille, .rpg-tvx-banc, .rpg-rtbb, .rpg-rtbb-replier, .rpg-gcq-banc, .rpg-grande-pro { display: none !important; }";
 const habiller = (page, mobile) => page.addStyleTag({ content: `${HABILLAGE} ${mobile ? "" : ".rpg-fenetre-croix, .rpg-topnav { visibility: hidden !important; }"}` });
 
 /** Referme ce qui n'est pas l'écran montré : une présentation, une visite guidée. */
@@ -227,6 +300,14 @@ const SANS = new Set(
     .split(",")
     .filter(Boolean),
 );
+
+/** Les seules prises à refaire, par leur clef (`--seulement=compagnon,voyage`). */
+const SEULEMENT = new Set(
+  (process.argv.find((a) => a.startsWith("--seulement="))?.slice("--seulement=".length) ?? "")
+    .split(",")
+    .filter(Boolean),
+);
+const garde = (cle) => !SANS.has(cle) && (SEULEMENT.size === 0 || SEULEMENT.has(cle));
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const signer = (sub, email) => {
@@ -327,11 +408,16 @@ try {
     }
     page = pagePrincipale;
 
-    for (const salle of veut("galerie") ? SALLES_JEU.filter((s) => !SANS.has(s.cle)) : []) {
+    for (const salle of veut("galerie") ? SALLES_JEU.filter((s) => garde(s.cle) && !(mobile && s.bureauSeul)) : []) {
       try {
         await ouvrir(salle.route, salle.attente);
         if (salle.pause) await page.waitForTimeout(salle.pause);
         for (const cible of [salle.geste ?? []].flat()) {
+          if (cible.js) {
+            await page.evaluate(cible.js).catch((e) => console.log(`  ${salle.cle}: ${String(e).slice(0, 120)}`));
+            await page.waitForTimeout(1200);
+            continue;
+          }
           const quoi = typeof cible === "string" ? cible : (cible.clic ?? cible.champ);
           const lieu = page.locator(quoi).first();
           await (cible.champ

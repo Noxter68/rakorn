@@ -101,7 +101,25 @@ const Q_VIGNETTE = 62;
  */
 const BUDGETS = [
   [/^\/game\/UI\/guild\/background\//, 1600],
+  /* Les bannières et les pictogrammes de la Conquête s'affichent petits ; ses
+     fortifications, à moins de deux cents pixels. Avant la règle large. */
+  [/^\/game\/conquete\/icones\//, 320],
+  /* Les boss de la Crypte, en arcades de deux cents pixels. */
+  [/^\/game\/crypte\/(?:boss|creatures)\//, 512],
+  [/^\/game\/conquete\/fortification\//, 400],
+  /* Les missions du compagnon s'étalent sur plus de la moitié de la page. */
+  [/^\/game\/compagnons\/missions\//, 1280],
+  /* Le fond du Creuset fait la carte d'un pilier : avant la règle des
+     vignettes de la Maison. */
+  [/^\/game\/house-master\/creuset-des-premiers\/fonds\//, 1600],
+  /* Les peintures larges des piliers (donjon, saison, conquête) se recadrent
+     en hauteur dans une carte : il leur faut de la largeur à revendre. */
+  [/^\/game\/(?:donjons|saison|conquete)\//, 1600],
+  [/^\/game\/house-master\/home\//, 1024],
   [/^\/game\/profession\//, 896],
+  /* Les portraits de créatures de la Campagne, en cartes de deux cents
+     pixels au plus. Les peintures des terres, elles, sont des `fond:`. */
+  [/^\/game\/map\/[^/]+\/\d+-\d+\//, 448],
   [/^\/game\/map\//, 832],
   [/^\/game\/UI\/(?:campagne|pages)\//, 704],
   [/^\/game\/ressources\//, 384],

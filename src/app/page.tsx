@@ -1,61 +1,64 @@
 import type { Metadata } from "next";
-import { ApercuScene } from "@/components/landing/apercu-scene";
-import { AutresScene } from "@/components/landing/autres-scene";
-import { BetaModale } from "@/components/landing/beta-modal";
-import { CampagneScene } from "@/components/landing/campagne-scene";
-import { CombatScene } from "@/components/landing/combat-scene";
-import { ConqueteScene } from "@/components/landing/conquete-scene";
-import { EquipementScene } from "@/components/landing/equipement-scene";
-import { FinalScene } from "@/components/landing/final-scene";
-import { GuildeScene } from "@/components/landing/guilde-scene";
-import { HeroScene } from "@/components/landing/hero-scene";
-import { JoueursScene } from "@/components/landing/joueurs-scene";
-import { MarcheScene } from "@/components/landing/marche-scene";
-import { MetiersScene } from "@/components/landing/metiers-scene";
-import { ScrollDirector } from "@/components/landing/scroll-director";
-import { Topnav } from "@/components/landing/topnav";
+import { Barre, Pied, Rail } from "@/components/vitrine/cadre";
+import {
+  Boucle,
+  Campagne,
+  Cloture,
+  Compagnon,
+  Conquete,
+  Ensemble,
+  Forge,
+  Heros,
+  Joueurs,
+  Legende,
+  Marche,
+  Ouverture,
+  PremiersPas,
+  Voyage,
+} from "@/components/vitrine/chapitres";
+import { Mouvement } from "@/components/vitrine/mouvement";
 
 export const metadata: Metadata = {
   title: "Rakorn — le RPG où l'économie appartient aux joueurs",
   description:
-    "Huit métiers, 785 objets, 495 recettes. Récoltez, forgez, vendez : à Rakorn, ce sont les ventes entre joueurs qui font les prix.",
+    "Récoltez, forgez, vendez. Dix métiers, un compagnon qui part en mission, une caravane sur les routes du royaume, une guilde, et un raid pour les héros de niveau 60.",
 };
 
 /**
- * La vitrine.
+ * La vitrine, en descente.
  *
- * Douze scènes, chacune d'une hauteur d'écran, chacune bâtie sur la même règle :
- * le décor prend toute la place, les onglets se tiennent en haut, le titre en
- * bas à gauche, ce qu'il faut en savoir en bas à droite, et rien ne flotte
- * par-dessus qui ne démontre quelque chose.
+ * Neuf chapitres, du plus simple au plus profond : ce qu'on a en main à la
+ * première minute, la boucle récolter-fabriquer-vendre, le Marché, le héros,
+ * la Campagne, le Compagnon (niveau 18), le Voyage, ce qui se fait à
+ * plusieurs (niveau 30) et ce qui attend au niveau 60. Le rail de gauche dit
+ * où l'on en est de la descente ; `Mouvement` est le seul code qui écoute le
+ * défilement.
  *
- * Aucune requête, aucune session : la page est entièrement statique, et c'est
- * ce qui lui permet d'être servie par n'importe quoi le jour où elle partira
- * dans son propre dépôt. Le seul code client est le chef d'orchestre du
- * défilement et les onglets — voir `ScrollDirector` et `TabbedScene`.
+ * Rien n'est demandé au réseau : la page est entièrement statique.
  */
-export default function LandingPage() {
+export default function Vitrine() {
   return (
     <>
-      <ScrollDirector />
-      <Topnav />
-      <main className="rpg-lp">
-        <HeroScene />
-        <MetiersScene />
-        <MarcheScene />
-        <EquipementScene />
-        <CombatScene />
-        <CampagneScene />
-        <ConqueteScene />
-        <GuildeScene />
-        <AutresScene />
-        <ApercuScene />
-        <JoueursScene />
-        <FinalScene />
+      <Mouvement />
+      <Barre />
+      <Rail />
+      <main className="vt">
+        <Ouverture />
+        <PremiersPas />
+        <Boucle />
+        <Marche />
+        <Forge />
+        <Heros />
+        <Campagne />
+        <Compagnon />
+        <Voyage />
+        <Ensemble />
+        <Conquete />
+        <Legende />
+        <Joueurs />
+        <Cloture />
       </main>
-      {/* Une seule fenêtre pour les trois appels — barre du haut, ouverture,
-          clôture. Ils ne partagent rien d'autre que ce qu'ils déclenchent. */}
-      <BetaModale />
+      <Pied />
     </>
   );
 }
