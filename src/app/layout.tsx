@@ -3,6 +3,7 @@ import { Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
 import { ImageDragGuard } from "@/components/image-drag-guard";
+import { PixelMeta } from "@/components/pixel-meta";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -45,6 +46,7 @@ export default function RootLayout({
         <ImageDragGuard />
         {children}
         <Analytics />
+        <PixelMeta />
       </body>
     </html>
   );

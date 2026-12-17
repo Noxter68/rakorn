@@ -50,32 +50,42 @@ function Art({ src, alt = "", className }: { src: string; alt?: string; classNam
 
 export function Ouverture() {
   return (
-    <section className="vt-ouverture" id="haut">
-      <div className="vt-ouverture-decor" aria-hidden>
-        <img src={OUVERTURE.fond} alt="" className="vt-ouverture-peinture" data-parallaxe="0.35" fetchPriority="high" />
-      </div>
-      <div className="vt-ouverture-voile" aria-hidden />
-      <div className="vt-ouverture-corps">
-        <Sceau />
-        <p className="vt-ouverture-surtitre">{OUVERTURE.surtitre}</p>
-        <h1 className="vt-ouverture-titre">{OUVERTURE.titre}</h1>
-        <p className="vt-ouverture-phrase">{OUVERTURE.phrase}</p>
-        <p className="vt-ouverture-texte">{OUVERTURE.texte}</p>
-        <div className="vt-ouverture-actions">
-          <a href={URL_DU_JEU} className="vt-bouton">
-            {OUVERTURE.action}
-          </a>
-          <a href="#premiers-pas" className="vt-bouton-fantome">
-            {OUVERTURE.descendre}
+    <>
+      <section className="vt-ouverture" id="haut">
+        <div className="vt-ouverture-decor" aria-hidden>
+          <img src={OUVERTURE.fond} alt="" className="vt-ouverture-peinture" data-parallaxe="0.35" fetchPriority="high" />
+        </div>
+        <div className="vt-ouverture-voile" aria-hidden />
+        <div className="vt-ouverture-corps">
+          <Sceau />
+          <p className="vt-ouverture-surtitre">{OUVERTURE.surtitre}</p>
+          <h1 className="vt-ouverture-titre">{OUVERTURE.titre}</h1>
+          <p className="vt-ouverture-phrase">{OUVERTURE.phrase}</p>
+          <p className="vt-ouverture-texte">{OUVERTURE.texte}</p>
+          <div className="vt-ouverture-actions">
+            <a href={URL_DU_JEU} className="vt-bouton">
+              {OUVERTURE.action}
+            </a>
+            <a href="#premiers-pas" className="vt-bouton-fantome">
+              {OUVERTURE.descendre}
+            </a>
+          </div>
+          <a href="#joueurs" className="vt-ouverture-avis">
+            <span className="vt-etoiles" aria-hidden>★★★★★</span>
+            <span>
+              <b>{NOTE}</b> sur 5, {JOUEURS.avis} avis · plus de <b>{JOUEURS.inscrits}</b> joueurs
+            </span>
           </a>
         </div>
-        <a href="#joueurs" className="vt-ouverture-avis">
-          <span className="vt-etoiles" aria-hidden>★★★★★</span>
-          <span>
-            <b>{NOTE}</b> sur 5, {JOUEURS.avis} avis · plus de <b>{JOUEURS.inscrits}</b> joueurs
-          </span>
-        </a>
-      </div>
+        <figure className="vt-ouverture-vitrine">
+          <div className="vt-ouverture-ecran">
+            <picture>
+              <source media="(max-width: 767px)" srcSet={OUVERTURE.vitrine.mobile} />
+              <img src={OUVERTURE.vitrine.image} alt={OUVERTURE.vitrine.alt} decoding="async" draggable={false} />
+            </picture>
+          </div>
+        </figure>
+      </section>
       <ul className="vt-chiffres" aria-label="Le monde en chiffres">
         {CHIFFRES.map((c) => (
           <li key={c.quoi}>
@@ -83,10 +93,7 @@ export function Ouverture() {
           </li>
         ))}
       </ul>
-      <a href="#premiers-pas" className="vt-descendre" aria-label="Descendre">
-        <span />
-      </a>
-    </section>
+    </>
   );
 }
 

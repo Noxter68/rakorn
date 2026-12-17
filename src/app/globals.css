@@ -60,6 +60,10 @@
     animation: none !important;
   }
 
+  .vt-ouverture-vitrine {
+    animation: none;
+  }
+
   .vt-terre {
     transition-duration: 0.3s !important;
   }
@@ -102,7 +106,11 @@ body::before {
     radial-gradient(ellipse 90% 55% at 50% 0%, rgba(18, 46, 58, 0.5), transparent 70%),
     radial-gradient(60% 50% at 50% 60%, rgba(70, 110, 150, 0.1), transparent 75%),
     var(--grain);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 640px;
+  /* Le grain d'une seule pièce, à la taille de l'écran : posé en tuiles de
+     640 px, son motif revenait deux ou trois fois sur la largeur. */
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* La descente : le monde s'assombrit et la lueur se resserre. */
@@ -484,13 +492,21 @@ a {
 
 /* ── L'ouverture ──────────────────────────────────────────────────────── */
 
+/*
+ * L'ouverture tient en un écran : le titre, puis le Marché tel qu'on le
+ * trouve en jouant, qui prend toute la hauteur restante et que le bas de
+ * l'écran coupe. On en voit assez pour savoir ce que c'est ; on descend pour
+ * voir le reste.
+ */
 .vt-ouverture {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: 100svh;
-  padding: 7rem var(--marge) 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100svh;
+  min-height: 680px;
+  padding: 6.2rem var(--marge) 0;
   overflow: hidden;
   text-align: center;
 }
@@ -526,11 +542,12 @@ a {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(5, 8, 12, 0.55), transparent 75%),
-    linear-gradient(180deg, rgba(5, 8, 12, 0.55) 0%, rgba(5, 8, 12, 0.15) 35%, rgba(5, 9, 14, 0.75) 78%, #060b0f 100%);
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(5, 8, 12, 0.45), transparent 75%),
+    linear-gradient(180deg, rgba(5, 8, 12, 0.35) 0%, rgba(5, 8, 12, 0.05) 35%, rgba(5, 9, 14, 0.6) 78%, #060b0f 100%);
 }
 
 .vt-ouverture-corps {
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -571,8 +588,11 @@ a {
   margin: -0.6rem 0 1.2rem;
 }
 
-/* Le sceau se forge lui-même : pas de montée floue pour lui. */
+/* Le sceau se forge lui-même : pas de montée floue pour lui. Il se fait
+   plus petit qu'à la connexion, pour laisser la place au Marché. */
 .vt-ouverture-corps > .vt-sceau {
+  --taille: clamp(110px, min(14vw, 15svh), 180px);
+  margin: -0.4rem 0 0.6rem;
   animation: none;
 }
 
@@ -749,7 +769,7 @@ a {
 
 .vt-ouverture-titre {
   margin: 0.6rem 0 0.2rem;
-  font: 800 clamp(3.6rem, 11vw, 8.5rem) / 1 var(--font-heading);
+  font: 800 clamp(3rem, min(9vw, 11svh), 7rem) / 1 var(--font-heading);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: linear-gradient(180deg, #fff5dc 0%, #f6dc9c 40%, #e2b964 70%, #a87a32 100%);
@@ -768,7 +788,7 @@ a {
 
 .vt-ouverture-texte {
   max-width: 36rem;
-  margin-top: 1rem;
+  margin-top: 0.7rem;
   font-size: 1.02rem;
   line-height: 1.7;
   color: var(--encre);
@@ -780,14 +800,14 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
-  margin-top: 2.2rem;
+  margin-top: 1.5rem;
 }
 
 .vt-ouverture-avis {
   display: inline-flex;
   align-items: center;
   gap: 0.8rem;
-  margin-top: 1.8rem;
+  margin-top: 1.1rem;
   font-size: 0.88rem;
   color: var(--encre-2);
   transition: color 0.25s ease;
@@ -802,20 +822,17 @@ a {
   color: var(--ivoire);
 }
 
+/* Sous le Marché, une ligne : la vitrine occupe le bas de l'écran. */
 .vt-chiffres {
-  position: absolute;
-  left: 50%;
-  bottom: 4.6rem;
-  translate: -50% 0;
   display: flex;
+  justify-content: center;
   gap: 1.6rem;
+  padding: 2.4rem var(--marge) 0;
   white-space: nowrap;
   font: 500 0.74rem var(--font-heading);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--encre-2);
-  opacity: calc(1 - var(--haut, 0) * 2);
-  animation: vt-monte 1.2s var(--courbe) 1.5s both;
 }
 
 .vt-chiffres li {
@@ -838,27 +855,84 @@ a {
   color: var(--or);
 }
 
-/* Un portable de 800 px de haut doit voir toute l'ouverture, chiffres
-   compris : le sceau et le titre se règlent aussi sur la hauteur. */
-@media (min-width: 961px) and (max-height: 920px) {
+/* ── Le Marché sous le titre ─────────────────────────────────────────── */
+
+/*
+ * La fenêtre prend la hauteur qui reste et la capture s'y pose par le haut :
+ * arrondie en haut, coupée en bas par le bord de l'écran. Derrière elle, la
+ * lueur bleue des fenêtres du jeu la rattache au paysage ; un fondu à son
+ * pied la fait entrer dans la nuit quand on descend.
+ */
+.vt-ouverture-vitrine {
+  position: relative;
+  flex: 1 1 0;
+  width: min(100%, max(88%, 70vw), 100rem);
+  min-height: 0;
+  margin: clamp(1.4rem, 3.5svh, 2.6rem) 0 0;
+  animation: vt-vitrine 1.3s var(--courbe) 1.1s both;
+}
+
+.vt-ouverture-vitrine::before {
+  content: "";
+  position: absolute;
+  inset: -6% -6% -20%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 50% 45%, rgba(86, 150, 220, 0.3), transparent 72%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.vt-ouverture-ecran {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(233, 205, 133, 0.22);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--nuit);
+  box-shadow:
+    0 0 0 1px rgba(2, 3, 4, 0.75),
+    0 -10px 60px -20px rgba(86, 150, 220, 0.35),
+    0 30px 80px -20px rgba(0, 0, 0, 0.9);
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
+  mask-image: linear-gradient(180deg, #000 82%, transparent);
+}
+
+.vt-ouverture-ecran::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 60px 6px rgba(2, 3, 4, 0.55);
+  pointer-events: none;
+}
+
+.vt-ouverture-ecran img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+/* Un portable de 720 px de haut garde au Marché un bon quart de l'écran :
+   la phrase qui résume la descente cède sa place. */
+@media (min-width: 961px) and (max-height: 820px) {
   .vt-ouverture {
-    padding-top: 5.5rem;
+    padding-top: 5.4rem;
   }
 
-  .vt-sceau {
-    --taille: clamp(150px, min(21vw, 22svh), 260px);
+  .vt-ouverture-texte {
+    display: none;
   }
+}
 
-  .vt-ouverture-titre {
-    font-size: clamp(3.6rem, min(11vw, 15svh), 8.5rem);
-  }
-
-  .vt-ouverture-actions {
-    margin-top: 1.6rem;
-  }
-
-  .vt-ouverture-avis {
-    margin-top: 1.3rem;
+@keyframes vt-vitrine {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
   }
 }
 
@@ -885,35 +959,6 @@ a {
   .vt-chiffres li + li::before {
     margin-right: 0.35rem;
   }
-}
-
-.vt-descendre {
-  position: absolute;
-  left: 50%;
-  bottom: 1.4rem;
-  translate: -50% 0;
-  width: 1px;
-  height: 44px;
-  background: linear-gradient(180deg, transparent, rgba(236, 227, 207, 0.4));
-  opacity: calc(1 - var(--haut, 0) * 3);
-}
-
-.vt-descendre span {
-  position: absolute;
-  left: -2px;
-  top: 0;
-  width: 5px;
-  height: 5px;
-  transform: rotate(45deg);
-  background: var(--or);
-  box-shadow: 0 0 10px var(--or);
-  animation: vt-goutte 2.2s ease-in-out infinite;
-}
-
-@keyframes vt-goutte {
-  0% { top: 0; opacity: 0; }
-  30% { opacity: 1; }
-  100% { top: 40px; opacity: 0; }
 }
 
 /* ── Le chapitre ──────────────────────────────────────────────────────── */
@@ -3390,6 +3435,74 @@ html:not(.a-du-mouvement) .vt-preference-jauge::after {
   color: var(--encre-3);
 }
 
+/* Le lien qui rouvre le choix des cookies : un lien, pas un bouton. */
+.vt-pied-cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.vt-pied-cookies:hover {
+  color: var(--ivoire);
+}
+
+/* ── Le bandeau des cookies ───────────────────────────────────────────── */
+
+/*
+ * Le verre bleu des fenêtres, dans un coin. « Refuser » et « Accepter » au
+ * même rang, comme la CNIL le demande : aucun des deux n'est le bouton doré.
+ */
+.vt-cookies {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  max-width: 26rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--cadre);
+  border-radius: 10px;
+  background: rgba(8, 13, 19, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+  color: var(--encre);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.vt-cookies a {
+  color: var(--or);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vt-cookies-choix {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.vt-cookies-choix .vt-bouton-fantome {
+  flex: 1;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.3rem 1rem;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 640px) {
+  .vt-cookies {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: none;
+  }
+}
+
 /* ── Les écrans moyens ────────────────────────────────────────────────── */
 
 @media (max-width: 1360px) {
@@ -3472,6 +3585,17 @@ html:not(.a-du-mouvement) .vt-preference-jauge::after {
   .vt-chiffres {
     display: none;
   }
+
+  .vt-ouverture {
+    height: auto;
+    min-height: 0;
+  }
+
+  .vt-ouverture-vitrine {
+    flex: none;
+    width: 100%;
+    height: clamp(260px, 52svh, 520px);
+  }
 }
 
 /* ── Le téléphone, tenu debout ────────────────────────────────────────── */
@@ -3487,7 +3611,7 @@ html:not(.a-du-mouvement) .vt-preference-jauge::after {
   }
 
   .vt-ouverture {
-    padding-bottom: 6rem;
+    padding-top: 5.4rem;
   }
 
   .vt-ouverture-actions {

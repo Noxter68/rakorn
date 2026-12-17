@@ -1,5 +1,6 @@
 import { DISCORD, EMBLEME, JALONS, NAVIGATION, URL_DU_JEU } from "@/lib/vitrine/recit";
 import { IconeDiscord } from "./icone-discord";
+import { GererCookies } from "@/components/pixel-meta";
 
 /**
  * Ce qui encadre le récit : la barre du haut, le rail de la descente et le
@@ -83,7 +84,10 @@ export function Pied() {
         <IconeDiscord className="vt-icone" />
         Discord
       </a>
-      <p className="vt-pied-mention">© {new Date().getFullYear()} Rakorn · Jeu de rôle en ligne, sur navigateur.</p>
+      <p className="vt-pied-mention">
+        © {new Date().getFullYear()} Rakorn · Jeu de rôle en ligne, sur navigateur.
+        <GererCookies />
+      </p>
     </footer>
   );
 }

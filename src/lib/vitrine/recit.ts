@@ -109,7 +109,8 @@ export const part = (effectif: number) => Math.round((effectif / JOUEURS.sondage
 /* ── L'ouverture ────────────────────────────────────────────────────────── */
 
 export const OUVERTURE = {
-  fond: "/game/UI/pages/home/home-v1.avif",
+  /* La nuit bleue de la fiche du personnage, celle des fenêtres du jeu. */
+  fond: "/game/UI/pages/personnage/background-fiche-personnage.avif",
   surtitre: "Jeu de rôle en ligne · navigateur, ordinateur et mobile",
   titre: "Rakorn",
   phrase: "Le royaume où l'économie appartient aux joueurs.",
@@ -117,6 +118,12 @@ export const OUVERTURE = {
     "Récoltez, forgez, vendez. Puis descendez : un compagnon, une caravane, une guilde, et des profondeurs qui attendent les héros de niveau 60.",
   action: "Entrer dans Rakorn",
   descendre: "Commencer la descente",
+  /** Le Marché sous le titre, coupé par le bas de l'écran. */
+  vitrine: {
+    image: "/captures/ouverture-marche.avif",
+    mobile: "/captures/ouverture-marche-mobile.avif",
+    alt: "Le Marché de Rakorn : les offres du comptoir et des joueurs, le cours de la semaine.",
+  },
 };
 
 /** Les chiffres du monde, en une ligne au pied de l'ouverture. */

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  Le gabarit des pubs Meta de Rakorn.
+  Ouvrir dans un navigateur : gabarit.html?pub=compagnon&format=story
+  Ajouter &zones=1 pour voir ce que l'interface de Meta recouvre en Stories et Reels.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rakorn · pub Meta</title>
+<link rel="stylesheet" href="gabarit.css">
+<script src="pubs.js"></script>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const id = q.get("pub") || "marche";
+  const format = q.get("format") || "story";
+  const pub = PUBS[id];
+
+  const html = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  const element = (e) => {
+    const p = e.f[format];
+    if (!p) return "";
+    const style = [
+      `left:${p.l}px`, `top:${p.t}px`, `width:${p.w}px`, `z-index:${e.z || 1}`,
+      `--w:${p.w}px`, `--r:${p.r || 0}deg`, `--ry:${p.ry || 0}deg`, `--rx:${p.rx || 0}deg`,
+      e.glow ? `--glow:${e.glow}` : "", e.flip ? "--flip:-1" : "",
+      p.ratio ? `--ratio:${p.ratio}` : "", p.pos ? `--pos:${p.pos}` : "", p.zoom ? `--zoom:${p.zoom}` : "",
+    ].filter(Boolean).join(";");
+    const classes = ["el", e.t, p.ratio ? "recadre" : "", e.lueur ? "lueur-el" : "", e.ombre ? "ombre" : "", e.sombre ? "sombre" : ""].join(" ");
+    if (e.t === "carte") {
+      return `<div class="${classes}" style="${style}"><div class="peinture"><img src="${e.src}" alt=""><div class="nom">${html(e.nom)}<small>${html(e.sous)}</small></div></div></div>`;
+    }
+    return `<div class="${classes}" style="${style}"><img src="${e.src}" alt=""></div>`;
+  };
+
+  document.body.innerHTML = `
+    <div class="pub f-${format} ${pub.mise || ""}" style="--fond-pos:${pub.pos[format]};--teinte:${pub.teinte};--teinte-y:${pub.teinteY || "38%"}">
+      <div class="fond"><img src="${pub.fond}" alt=""></div>
+      <div class="texture"></div>
+      <div class="lueur"></div>
+      <div class="scene">${pub.scene.map(element).join("")}</div>
+      <div class="voile"></div>
+      <div class="cadre"><i></i><i></i><i></i><i></i></div>
+      <div class="marque"><img src="${LOGO}" alt="">Rakorn</div>
+      <div class="texte">
+        <div class="kicker">${html(pub.kicker)}</div>
+        <h1>${html(pub.titre)}<span class="accent">${html(pub.accent)}</span></h1>
+        <p class="phrase">${html(pub.phrase)}</p>
+        <div class="chiffres">${pub.chiffres.map(([v, quoi]) => `<div class="c"><b>${html(v)}</b><span>${html(quoi)}</span></div>`).join("")}</div>
+        <div class="signature"><i></i>Entrer dans Rakorn<i></i></div>
+        <div class="note"><em>Bêta ouverte</em> · navigateur, ordinateur et mobile</div>
+      </div>
+      ${q.get("zones") ? '<div class="zones"><div class="haut"></div><div class="bas"></div><div class="g"></div><div class="d"></div></div>' : ""}
+    </div>`;
+
+  /* Le rendu attend les polices et chaque image avant la capture. */
+  window.pret = Promise.all([
+    document.fonts.load('700 40px "Cinzel"'),
+    document.fonts.load('800 40px "Cinzel"'),
+    document.fonts.load('450 40px "Inter"'),
+    document.fonts.load('600 40px "Inter"'),
+    ...[...document.images].map((img) => img.decode().catch(() => { throw new Error("image introuvable : " + img.src); })),
+  ]).then(() => true);
+</script>
+</body>
+</html>
