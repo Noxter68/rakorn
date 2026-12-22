@@ -66,7 +66,8 @@ export const JALONS = [
   { id: "campagne", niveau: "1 → 60", nom: "La Campagne" },
   { id: "compagnon", niveau: "Niv. 18", nom: "Le Compagnon" },
   { id: "voyage", niveau: "Nouveau", nom: "Le Voyage" },
-  { id: "ensemble", niveau: "Niv. 30", nom: "Ensemble" },
+  { id: "ensemble", niveau: "Niv. 20", nom: "Ensemble" },
+  { id: "lice", niveau: "Saison 1", nom: "La Lice" },
   { id: "conquete", niveau: "Guilde", nom: "La Conquête" },
   { id: "legende", niveau: "Niv. 60", nom: "La légende" },
 ] as const;
@@ -510,7 +511,7 @@ export const CAMPAGNE = {
   ecran: {
     image: "/captures/ouverture-combat.avif",
     mobile: "/captures/ouverture-combat-mobile.avif",
-    alt: "Un combat contre la Garde royale, au Trône sous la Montagne.",
+    alt: "Un combat contre le Maître-fondeur, aux Profondeurs de Sombrefer.",
   },
 };
 
@@ -642,10 +643,10 @@ export const VOYAGE = {
 
 export const ENSEMBLE = {
   chapitre: "IX",
-  niveau: "Niveau 30",
+  niveau: "Niveau 20",
   titre: "Ce qui ne se fait",
   accent: "pas seul.",
-  texte: "Une guilde, c'est une cité à bâtir et une trésorerie commune. C'est aussi un groupe pour descendre là où personne ne va seul.",
+  texte: "Une guilde, c'est une cité à bâtir et une trésorerie commune. C'est aussi un groupe pour descendre dans deux donjons, là où personne ne va seul.",
   piliers: [
     {
       art: "/game/UI/guild/background/banner-guilde-1.avif",
@@ -653,13 +654,33 @@ export const ENSEMBLE = {
       quand: "Dès que vous le voulez",
       texte: "Une cité à bâtir, des rassemblements et une réserve partagée.",
     },
+    /* La Couvée (`shared/couvee.ts`) : de deux à cinq héros, sans adaptation
+       au nombre ; le rang est le seul réglage de difficulté. */
+    {
+      art: "/game/donjons/couvee/boss/la-mere-des-mues.avif",
+      nom: "La Couvée des Soyeux",
+      quand: "Niveau 20 · de deux à cinq joueurs",
+      texte: "Seize boss, que des bêtes, derrière quatre portes. Dix rangs, du niveau 20 au 60.",
+    },
     {
       art: "/game/donjons/ossuaire/boss/galeran-braise-noire.avif",
       nom: "L'Ossuaire des Cinq Mains",
       quand: "Niveau 30 · cinq joueurs",
-      texte: "Le premier donjon de groupe, joué en direct : un rempart, un soutien, trois faucheurs.",
+      texte: "Cinq salles et cinq boss, joués en direct : un rempart, un soutien, trois faucheurs.",
     },
   ],
+  /**
+   * Le combat de groupe, tel qu'il se joue dans les deux donjons
+   * (`capture-combat.mjs`) : chacun son tour, en direct, contre un boss.
+   */
+  combat: {
+    titre: "En donjon, on se bat à cinq",
+    texte: "Chacun joue son tour en direct, avec ses techniques et ses potions. Le rempart tient le boss, le soutien garde le groupe debout, les faucheurs l'abattent. Et chaque boss a sa façon de vous mettre en difficulté.",
+    onglets: [
+      { libelle: "La Couvée", image: "/captures/donjon-couvee.avif", mobile: "/captures/donjon-couvee-mobile.avif", alt: "Un combat à cinq contre la Grande Chenille, dans la Chambre des Mues de la Couvée." },
+      { libelle: "L'Ossuaire", image: "/captures/donjon-ossuaire.avif", mobile: "/captures/donjon-ossuaire-mobile.avif", alt: "Un combat à cinq contre Galeran Braise-Noire, à la Forge froide de l'Ossuaire." },
+    ],
+  },
   /** Les huit expéditions de guilde (`api/prisma/seed/expeditions.ts`). */
   expeditions: {
     titre: "Huit expéditions",
@@ -682,6 +703,56 @@ export const ENSEMBLE = {
   ],
 };
 
+/* ── X. La Lice ───────────────────────────────────────────────────────── */
+
+/**
+ * La Lice (`shared/lice.ts`, `shared/titres-de-la-lice.ts`) : le duel d'un
+ * héros contre un autre, en direct, telle qu'elle s'apprête pour sa première
+ * saison, en janvier 2027. Huit ligues lues sur une cote visible, des matchs
+ * en deux manches gagnantes, un coffre le lundi pour dix matchs dans la
+ * semaine, un titre de fin de saison pour l'élite.
+ *
+ * Les seuils de cote, le barème du coffre, les matchs de placement et le
+ * déclin du haut sont encore des **propositions** dans le jeu : ils ne
+ * s'écrivent pas. Les écussons et leur lumière (`teinte`, en `r g b`) sont
+ * ceux du jeu, de la Cendre au Couronné.
+ */
+export const LICE = {
+  chapitre: "X",
+  niveau: "Ouverte · saison 1 en janvier 2027",
+  fond: "/game/UI/ligue-classee/fond-salle-des-lames.avif",
+  titre: "Un contre un.",
+  accent: "Jusqu'à la couronne.",
+  texte: "La Lice, c'est le duel en direct contre un joueur de votre force. Chaque victoire fait monter votre cote, et votre cote dit votre ligue.",
+  ascension: "Huit ligues, de la Cendre au Couronné",
+  ligues: [
+    { nom: "Cendre", quoi: "Le départ", art: "/game/UI/ligue-classee/01-cendre.avif", teinte: "214 120 78" },
+    { nom: "Fer", quoi: "Ligue 2", art: "/game/UI/ligue-classee/02-fer.avif", teinte: "158 176 196" },
+    { nom: "Acier trempé", quoi: "Ligue 3", art: "/game/UI/ligue-classee/03-acier-trempe.avif", teinte: "132 146 236" },
+    { nom: "Orichalque", quoi: "Ligue 4", art: "/game/UI/ligue-classee/04-orichalque.avif", teinte: "240 154 62" },
+    { nom: "Obsidienne", quoi: "Ligue 5", art: "/game/UI/ligue-classee/05-obsidienne.avif", teinte: "186 72 206" },
+    { nom: "Lame-Sombre", quoi: "Ligue 6", art: "/game/UI/ligue-classee/06-lame-sombre.avif", teinte: "176 156 240" },
+    { nom: "Maître d'armes", quoi: "L'élite", art: "/game/UI/ligue-classee/07-maitre-darmes.avif", teinte: "236 172 82" },
+    { nom: "Couronné de la Lice", quoi: "Les dix premiers", art: "/game/UI/ligue-classee/08-couronne-de-la-lice.avif", teinte: "226 58 66" },
+  ],
+  couronne: "Le Couronné n'est pas une cote : ce sont les dix premiers Maîtres d'armes de la saison. Une place qu'on défend.",
+  reperes: [
+    { valeur: "2", quoi: "manches gagnantes", texte: "Une minute pour régler sa barre de sorts et ses fioles, puis le duel, coup pour coup." },
+    { valeur: "3", quoi: "échelons par ligue", texte: "Du III au I, puis la ligue du dessus. Une défaite peut aussi vous faire redescendre." },
+    { valeur: "10", quoi: "matchs, un coffre", texte: "Dix matchs joués dans la semaine, gagnés ou perdus, et votre coffre s'ouvre. Plus la ligue est haute, plus il pèse." },
+    { valeur: "1", quoi: "mois par saison", texte: "À la fin, l'élite reçoit le titre de sa saison, et chacun garde l'écusson de sa plus haute ligue." },
+  ],
+  duel: {
+    titre: "Comment se joue un duel",
+    texte: "Cherchez un adversaire, ou défiez un joueur de la liste. Vous vous préparez face à face, puis chacun choisit son coup en même temps, tour après tour. Le premier à deux manches l'emporte.",
+  },
+  onglets: [
+    { libelle: "Le duel", image: "/captures/lice-duel.avif", mobile: "/captures/lice-duel-mobile.avif", alt: "Un duel de la Lice entre Dorn et Faelin, au quatrième tour de la première manche." },
+    { libelle: "La préparation", image: "/captures/lice-preparation.avif", mobile: "/captures/lice-preparation-mobile.avif", alt: "La minute de préparation d'une manche : les deux jouteurs face à face, la barre de sorts et les fioles." },
+    { libelle: "Les ligues", image: "/captures/lice-ligues.avif", mobile: "/captures/lice-ligues-mobile.avif", alt: "La salle des ligues : le Couronné de la Lice, son coffre de la semaine et son titre de fin de saison." },
+  ],
+};
+
 /* ── IX. La Conquête ───────────────────────────────────────────────────── */
 
 /**
@@ -691,7 +762,7 @@ export const ENSEMBLE = {
  * paliers de fortification payés par la réserve, des ordres de guerre.
  */
 export const CONQUETE = {
-  chapitre: "X",
+  chapitre: "XI",
   niveau: "En guilde",
   fond: "/game/conquete/carte-royaume.avif",
   titre: "Cent douze terres.",
@@ -731,7 +802,7 @@ export const CONQUETE = {
 /* ── X. La légende ─────────────────────────────────────────────────────── */
 
 export const LEGENDE = {
-  chapitre: "XI",
+  chapitre: "XII",
   niveau: "Niveau 60",
   fond: "/game/faille/fonds/le-trone-brise.avif",
   titre: "Et tout en bas,",

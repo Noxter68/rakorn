@@ -115,7 +115,8 @@ pnpm captures              # les trois
 pnpm captures conquete     # une seule : marche, galerie ou conquete
 pnpm captures galerie --mobile-only
 pnpm captures galerie --seulement=compagnon,voyage   # quelques prises seulement
-pnpm captures:combat       # l'arène réelle, pour le chapitre de la Campagne
+pnpm captures:combat       # les arènes réelles : la Campagne, l’Ossuaire et la Couvée
+pnpm captures:lice         # la Lice : un vrai duel entre Dorn et Faelin, et la salle des ligues
 ```
 
 Depuis Rakorn 2.0, le jeu ne quitte plus l'accueil : chaque page est une

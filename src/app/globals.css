@@ -3821,3 +3821,226 @@ html:not(.a-du-mouvement) .vt-preference-jauge::after {
     font-size: 0.72rem;
   }
 }
+
+/* ── X. La Lice ───────────────────────────────────────────────────────── */
+
+/* L'ascension : huit écussons en escalier, chacun dans la lumière de sa
+   ligue (`--teinte`, en `r g b`). Ils s'allument l'un après l'autre à mesure
+   qu'on descend (`--p`, la course de `.vt-ascension`) ; sans mouvement,
+   `Mouvement` ne pose pas `--p` et tout reste allumé. */
+.vt-ascension {
+  --p: 1;
+  margin-top: clamp(3.5rem, 8vh, 5rem);
+}
+
+.vt-ligues {
+  --marche: clamp(10px, 1.7vw, 26px);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: end;
+  gap: clamp(0.3rem, 1vw, 1.1rem);
+  margin-top: 2rem;
+  padding-top: calc(var(--marche) * 7 + 1.5rem);
+}
+
+.vt-ligue {
+  --allume: clamp(0, (var(--p) - 0.16 - var(--i) * 0.03) * 22, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  translate: 0 calc(var(--i) * var(--marche) * -1);
+}
+
+.vt-ligue-ecusson {
+  position: relative;
+  display: block;
+  width: calc(70% + var(--i) * 4.5%);
+  aspect-ratio: 1;
+  transition: translate 0.5s var(--courbe), scale 0.5s var(--courbe);
+}
+
+.vt-ligue-ecusson img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.75)) grayscale(calc((1 - var(--allume)) * 0.85))
+    brightness(calc(0.38 + var(--allume) * 0.62));
+  transition: filter 0.9s ease;
+}
+
+/* La lueur de la ligue derrière l'écusson, qui respire. */
+.vt-ligue-lueur {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--teinte) / 0.55) 0%, rgb(var(--teinte) / 0.18) 38%, transparent 68%);
+  opacity: calc(var(--allume) * 0.9);
+  animation: vt-respire 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+  transition: opacity 0.9s ease;
+}
+
+@keyframes vt-respire {
+  0%, 100% { scale: 0.92; }
+  50% { scale: 1.06; }
+}
+
+.vt-ligue:hover .vt-ligue-ecusson {
+  translate: 0 -8px;
+  scale: 1.08;
+}
+
+.vt-ligue:hover .vt-ligue-lueur {
+  opacity: 1;
+}
+
+.vt-ligue-quoi {
+  margin-top: 0.6rem;
+  font: 600 0.6rem var(--font-heading);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--teinte) / calc(0.45 + var(--allume) * 0.55));
+}
+
+.vt-ligue-nom {
+  margin-top: 0.25rem;
+  font: 600 clamp(0.78rem, 1.05vw, 1rem) var(--font-heading);
+  line-height: 1.25;
+  color: #f2e7cc;
+  opacity: calc(0.5 + var(--allume) * 0.5);
+}
+
+/* Le Couronné : plus grand, sous des rais de lumière qui tournent. */
+.vt-ligue[data-couronne] .vt-ligue-ecusson {
+  width: 112%;
+}
+
+.vt-ligue[data-couronne] .vt-ligue-ecusson::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgb(226 58 66 / 0.32) 0deg 5deg, transparent 5deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 64%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 64%);
+  opacity: var(--allume);
+  animation: vt-rais 40s linear infinite;
+}
+
+@keyframes vt-rais {
+  to { rotate: 1turn; }
+}
+
+.vt-ligue[data-couronne] .vt-ligue-nom {
+  font-size: clamp(0.86rem, 1.2vw, 1.12rem);
+  background: linear-gradient(180deg, #ffd9c2 0%, #f07a6a 60%, #b8323a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Les quatre repères du duel, en grands chiffres d'or. */
+.vt-reperes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin-top: clamp(4rem, 10vh, 6rem);
+}
+
+.vt-repere {
+  position: relative;
+  padding: 1.6rem 1.4rem 1.5rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(14, 18, 24, 0.82), rgba(8, 11, 15, 0.9)), var(--grain);
+  box-shadow: inset 0 0 0 1px var(--cadre), 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+  text-align: left;
+}
+
+.vt-repere::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 185, 100, 0.5), transparent);
+}
+
+.vt-repere-valeur {
+  display: block;
+  font: 700 clamp(2.6rem, 4.4vw, 3.6rem) / 1 var(--font-heading);
+  background: linear-gradient(180deg, #f6dc9c 0%, #e2b964 55%, #a87a32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vt-repere-quoi {
+  display: block;
+  margin-top: 0.55rem;
+  font: 600 0.68rem var(--font-heading);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivoire);
+}
+
+.vt-repere p {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--encre-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-ligue-lueur,
+  .vt-ligue[data-couronne] .vt-ligue-ecusson::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .vt-reperes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Au téléphone, l'escalier se plie en deux marches de quatre. */
+@media (max-width: 767px) {
+  .vt-ligues {
+    --marche: 0px;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 1.8rem;
+    padding-top: 0.5rem;
+  }
+
+  .vt-ligue-ecusson {
+    width: 92%;
+  }
+
+  .vt-ligue[data-couronne] .vt-ligue-ecusson {
+    width: 108%;
+  }
+
+  .vt-ligue-quoi {
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+  }
+
+  .vt-ligue-nom {
+    font-size: 0.72rem;
+  }
+
+  .vt-reperes {
+    gap: 0.8rem;
+  }
+
+  .vt-repere {
+    padding: 1.2rem 1rem;
+  }
+
+  .vt-repere p {
+    font-size: 0.8rem;
+  }
+}

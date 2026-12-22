@@ -115,6 +115,8 @@ const BUDGETS = [
   /* Les peintures larges des piliers (donjon, saison, conquête) se recadrent
      en hauteur dans une carte : il leur faut de la largeur à revendre. */
   [/^\/game\/(?:donjons|saison|conquete)\//, 1600],
+  /* Les écussons des ligues de la Lice : l'ascension et son Couronné en grand. */
+  [/^\/game\/UI\/ligue-classee\//, 640],
   [/^\/game\/house-master\/home\//, 1024],
   [/^\/game\/profession\//, 896],
   /* Les portraits de créatures de la Campagne, en cartes de deux cents

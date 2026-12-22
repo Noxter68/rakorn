@@ -14,6 +14,7 @@ import {
   HEROS,
   JOUEURS,
   LEGENDE,
+  LICE,
   MARCHE,
   NOTE,
   OUVERTURE,
@@ -557,6 +558,11 @@ export function Ensemble() {
       <EnTete {...ENSEMBLE} centre />
       <Piliers piliers={ENSEMBLE.piliers} />
       <div className="vt-bloc">
+        <h3 className="vt-bloc-titre" data-apparait>{ENSEMBLE.combat.titre}</h3>
+        <p className="vt-bloc-texte" data-apparait style={rang(1)}>{ENSEMBLE.combat.texte}</p>
+      </div>
+      <EcranAOnglets onglets={ENSEMBLE.combat.onglets} />
+      <div className="vt-bloc">
         <h3 className="vt-bloc-titre" data-apparait>{ENSEMBLE.expeditions.titre}</h3>
         <p className="vt-bloc-texte" data-apparait style={rang(1)}>{ENSEMBLE.expeditions.texte}</p>
         <ol className="vt-expeditions">
@@ -570,6 +576,64 @@ export function Ensemble() {
         </ol>
       </div>
       <EcranAOnglets onglets={ENSEMBLE.onglets} />
+    </section>
+  );
+}
+
+/* ── X. La Lice ───────────────────────────────────────────────────────── */
+
+/**
+ * L'ascension : les huit écussons montent en escalier, de la Cendre au
+ * Couronné, chacun dans sa lumière (`--teinte`), et grandissent à mesure.
+ * Le fil d'or qui les relie se trace avec la descente (`data-course`).
+ */
+export function Lice() {
+  return (
+    <section className="vt-chapitre vt-chapitre-peint vt-chapitre-large vt-lice" id="lice" data-chapitre>
+      <div className="vt-scene" aria-hidden>
+        <img src={LICE.fond} alt="" className="vt-scene-peinture" loading="lazy" decoding="async" data-parallaxe="0.18" />
+        <span className="vt-scene-voile" />
+      </div>
+      <EnTete {...LICE} centre />
+
+      <div className="vt-ascension" data-course>
+        <h3 className="vt-sous-titre" data-apparait>{LICE.ascension}</h3>
+        <ol className="vt-ligues">
+          {LICE.ligues.map((l, i) => (
+            <li
+              key={l.nom}
+              className="vt-ligue"
+              data-apparait
+              data-couronne={i === LICE.ligues.length - 1 || undefined}
+              style={{ "--i": i, "--teinte": l.teinte } as React.CSSProperties}
+            >
+              <span className="vt-ligue-ecusson">
+                <span className="vt-ligue-lueur" aria-hidden />
+                <Art src={l.art} />
+              </span>
+              <span className="vt-ligue-quoi">{l.quoi}</span>
+              <b className="vt-ligue-nom">{l.nom}</b>
+            </li>
+          ))}
+        </ol>
+        <p className="vt-legende" data-apparait>{LICE.couronne}</p>
+      </div>
+
+      <ul className="vt-reperes">
+        {LICE.reperes.map((r, i) => (
+          <li key={r.quoi} className="vt-repere" data-apparait style={rang(i)}>
+            <b className="vt-repere-valeur">{r.valeur}</b>
+            <span className="vt-repere-quoi">{r.quoi}</span>
+            <p>{r.texte}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="vt-bloc">
+        <h3 className="vt-bloc-titre" data-apparait>{LICE.duel.titre}</h3>
+        <p className="vt-bloc-texte" data-apparait style={rang(1)}>{LICE.duel.texte}</p>
+      </div>
+      <EcranAOnglets onglets={LICE.onglets} />
     </section>
   );
 }

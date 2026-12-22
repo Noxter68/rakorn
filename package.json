@@ -13,7 +13,8 @@
     "lint": "eslint",
     "assets": "node scripts/sync-assets.mjs",
     "captures": "node scripts/captures.mjs",
-    "captures:combat": "node scripts/capture-combat.mjs"
+    "captures:combat": "node scripts/capture-combat.mjs",
+    "captures:lice": "node scripts/capture-lice.mjs"
   },
   "dependencies": {
     "next": "16.2.12",

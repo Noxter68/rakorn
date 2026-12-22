@@ -11,6 +11,7 @@ import {
   Heros,
   Joueurs,
   Legende,
+  Lice,
   Marche,
   Ouverture,
   PremiersPas,
@@ -53,6 +54,7 @@ export default function Vitrine() {
         <Compagnon />
         <Voyage />
         <Ensemble />
+        <Lice />
         <Conquete />
         <Legende />
         <Joueurs />
